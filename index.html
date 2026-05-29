@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller IA · Novo Nordisk · Endocrinología · 29-30 mayo 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c3001c;
+    --red-soft: #fdf2f4;
+    --beige: #faf6f0;
+    --ink: #1a1a1a;
+    --muted: #555;
+    --line: #e3e3e3;
+    --bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; padding: 0; font-family: 'Source Serif 4', Georgia, serif; color: var(--ink); font-size: 17px; line-height: 1.6; background: var(--bg); }
+  a { color: var(--red); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  p { margin: 0 0 1em 0; }
+  h1, h2, h3, h4 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; line-height: 1.15; color: var(--ink); margin: 0; }
+  ul, ol { margin: 0 0 1em 0; padding-left: 1.5em; }
+  li { margin-bottom: 0.4em; }
+
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--red); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; }
+  .label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--red); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 32px;
+    display: flex; align-items: center; gap: 32px;
+  }
+  header.top .brand { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--red); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; }
+  header.top nav { display: flex; gap: 18px; margin-left: auto; flex-wrap: wrap; }
+  header.top nav a { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; padding: 4px 0; border-bottom: 2px solid transparent; transition: all .2s; }
+  header.top nav a:hover { color: var(--red); border-bottom-color: var(--red); text-decoration: none; }
+
+  .hero { max-width: 1100px; margin: 0 auto; padding: 80px 32px 60px 32px; }
+  .hero .eyebrow { margin-bottom: 28px; display: inline-block; }
+  .hero h1 { font-size: 52px; line-height: 1.06; font-weight: 700; margin: 0 0 24px 0; }
+  .hero h1 .accent { color: var(--red); font-style: italic; }
+  .hero .subtitle { font-style: italic; font-size: 20px; color: #444; max-width: 760px; line-height: 1.5; margin-bottom: 36px; }
+  .hero-meta { display: flex; gap: 48px; padding-top: 32px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .hero-meta > div { font-size: 15px; }
+  .hero-meta .label { display: block; margin-bottom: 6px; }
+
+  .modules-intro { max-width: 1100px; margin: 0 auto; padding: 40px 32px; }
+  .modules-intro h2 { font-size: 32px; margin-bottom: 16px; }
+  .modules-intro p { max-width: 780px; color: #333; }
+
+  .module-grid { max-width: 1100px; margin: 32px auto 80px auto; padding: 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .module-card { background: var(--beige); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; transition: all .2s; }
+  .module-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); border-color: var(--red); }
+  .module-card .module-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--red); letter-spacing: 0.16em; font-weight: 600; margin-bottom: 8px; }
+  .module-card h3 { font-size: 21px; margin-bottom: 8px; }
+  .module-card .tag-new { display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:#fff; background:var(--red); padding:2px 7px; border-radius:20px; margin-left:6px; vertical-align:middle; }
+  .module-card p { font-size: 15px; color: #444; margin-bottom: 18px; flex: 1; }
+  .module-card .btn { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--red); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; align-self: flex-start; }
+
+  .module { max-width: 1100px; margin: 0 auto; padding: 80px 32px 60px 32px; border-top: 1px solid var(--line); }
+  .module > .eyebrow { display: block; margin-bottom: 12px; }
+  .module > h2 { font-size: 42px; line-height: 1.1; margin-bottom: 12px; }
+  .module > h2 .accent { color: var(--red); font-style: italic; }
+  .module > .module-time-large { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 24px; }
+  .module > .lead { font-style: italic; font-size: 18px; color: #444; max-width: 780px; line-height: 1.5; margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+  .module section { margin-bottom: 36px; }
+  .module h3 { font-size: 24px; margin: 24px 0 12px 0; }
+  .module h4 { font-size: 16px; margin: 20px 0 8px 0; font-weight: 600; }
+
+  .prompt-block { margin: 16px 0 24px 0; }
+  .prompt-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap:12px; }
+  .prompt-header .label { display: inline-block; }
+  .copy-btn { font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: transparent; border: 1px solid var(--red); color: var(--red); padding: 5px 10px; border-radius: 4px; cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; transition: all .15s; flex-shrink:0; }
+  .copy-btn:hover { background: var(--red); color: #fff; }
+  .copy-btn.copied { background: #14803c; border-color: #14803c; color: #fff; }
+  .prompt { background: var(--beige); border-left: 4px solid var(--red); padding: 16px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; border-radius: 0 6px 6px 0; overflow-x: auto; }
+
+  .callout { border: 1px solid var(--red); background: var(--red-soft); padding: 16px 20px; margin: 20px 0; border-radius: 6px; }
+  .callout .label { display: block; margin-bottom: 6px; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  thead th { background: var(--ink); color: #fff; text-align: left; padding: 10px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+  tbody td { padding: 10px 14px; vertical-align: top; border-bottom: 1px solid var(--line); }
+  tbody tr:nth-child(odd) td { background: var(--beige); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+  .mini-card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+  .mini-card .label { display: block; margin-bottom: 6px; }
+  .mini-card .label::before { content: "— "; }
+  .mini-card p { font-size: 14px; margin: 0; }
+
+  .pull { font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.4; color: var(--ink); padding: 16px 0 16px 24px; border-left: 3px solid var(--red); margin: 28px 0; }
+
+  .downloads { background: var(--beige); border-top: 1px solid var(--line); margin-top: 60px; padding: 60px 0; }
+  .downloads-inner { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  .downloads h2 { font-size: 36px; margin-bottom: 8px; }
+  .downloads h2 .accent { color: var(--red); font-style: italic; }
+  .downloads > .downloads-inner > p { color: #444; max-width: 760px; margin-bottom: 32px; }
+  .download-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .download-item { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; transition: all .15s; text-decoration: none; color: inherit; }
+  .download-item:hover { border-color: var(--red); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.04); text-decoration: none; }
+  .download-info { flex: 1; min-width: 0; }
+  .download-info .label { display: block; margin-bottom: 4px; }
+  .download-info .name { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .download-info .meta { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .download-icon { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--red); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; flex-shrink: 0; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 24px 0; }
+  .tool-chip { font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: #fff; border: 1px solid var(--line); padding: 6px 12px; border-radius: 20px; color: var(--ink); letter-spacing: 0.04em; text-decoration: none; transition: all .15s; }
+  .tool-chip:hover { border-color: var(--red); color: var(--red); text-decoration: none; }
+  .tool-chip.primary { border-color: var(--red); color: var(--red); font-weight:600; }
+
+  .steps { counter-reset: stepc; list-style: none; padding-left: 0; margin: 16px 0; }
+  .steps li { counter-increment: stepc; padding-left: 50px; position: relative; margin-bottom: 14px; min-height: 36px; }
+  .steps li::before { content: counter(stepc); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: #fff; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+
+  footer { padding: 40px 32px; text-align: center; border-top: 1px solid var(--line); font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  footer a { color: var(--red); }
+
+  @media (max-width: 768px) {
+    header.top { padding: 12px 20px; gap: 12px; flex-wrap: wrap; }
+    header.top nav { gap: 12px; }
+    .hero { padding: 50px 20px 40px 20px; }
+    .hero h1 { font-size: 34px; }
+    .hero .subtitle { font-size: 17px; }
+    .hero-meta { gap: 24px; }
+    .module { padding: 50px 20px 40px 20px; }
+    .module > h2 { font-size: 30px; }
+    .module-grid, .modules-intro { padding-left: 20px; padding-right: 20px; }
+    .downloads-inner { padding: 0 20px; }
+  }
+
+  .scroll-top { position: fixed; bottom: 24px; right: 24px; width: 44px; height: 44px; background: var(--ink); color: #fff; border: none; border-radius: 50%; cursor: pointer; opacity: 0; transition: opacity .2s, transform .2s; font-size: 18px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  .scroll-top.visible { opacity: 1; }
+  .scroll-top:hover { transform: translateY(-2px); background: var(--red); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Taller IA · Novo Nordisk · 29-30.05.2026</div>
+  <nav>
+    <a href="#m1">M1</a>
+    <a href="#m2">M2</a>
+    <a href="#m3">M3</a>
+    <a href="#m4">M4</a>
+    <a href="#m5">M5</a>
+    <a href="#m6">M6</a>
+    <a href="#m7">M7</a>
+    <a href="#descargas">Descargas</a>
+  </nav>
+</header>
+
+<!-- =============== HERO =============== -->
+<section class="hero">
+  <span class="eyebrow">Taller IA · Novo Nordisk · Endocrinología 2026</span>
+  <h1>Inteligencia Artificial<br>aplicada a la <span class="accent">práctica clínica en endocrinología</span></h1>
+  <p class="subtitle">Tu guía de campo para las dinámicas del taller. Prompts listos para copiar, herramientas con enlace directo y casos pensados para la consulta, la sesión y la docencia. Del paper a la decisión clínica.</p>
+  <div class="hero-meta">
+    <div><span class="label">Fecha</span>29-30 mayo 2026</div>
+    <div><span class="label">Lugar</span>Gran Talaso Hotel<br>Sanxenxo, Pontevedra</div>
+    <div><span class="label">Ponente</span>Néstor Guerra<br>NCompany</div>
+    <div><span class="label">Audiencia</span>Endocrinología<br>Novo Nordisk</div>
+  </div>
+</section>
+
+<!-- =============== MODULES OVERVIEW =============== -->
+<section class="modules-intro">
+  <h2>Las dinámicas de la jornada</h2>
+  <p>Cada dinámica tiene tres partes: un breve marco, una demo en vivo y práctica con tu material real (un paper, una guía, una serie de pacientes anonimizada). En cada bloque tienes los prompts plantilla listos para copiar y los enlaces directos a las herramientas. Recuerda el principio: <strong>IA copiloto, no piloto — tú verificas y firmas</strong>.</p>
+</section>
+
+<div class="module-grid">
+  <a class="module-card" href="#m1">
+    <div class="module-num">Dinámica 01</div>
+    <h3>Deep Research</h3>
+    <p>Revisar la evidencia de un fármaco o una controversia como un fellow becado, en 20 minutos y con citas.</p>
+    <span class="btn">Entrar →</span>
+  </a>
+  <a class="module-card" href="#m2">
+    <div class="module-num">Dinámica 02</div>
+    <h3>Análisis de información</h3>
+    <p>NotebookLM como tu biblioteca científica + Excel con IA sobre series anonimizadas.</p>
+    <span class="btn">Entrar →</span>
+  </a>
+  <a class="module-card" href="#m3">
+    <div class="module-num">Dinámica 03</div>
+    <h3>Razonadores</h3>
+    <p>Casos complejos, diferencial estructurado y la misma decisión contada a tres interlocutores.</p>
+    <span class="btn">Entrar →</span>
+  </a>
+  <a class="module-card" href="#m4">
+    <div class="module-num">Dinámica 04</div>
+    <h3>Productividad</h3>
+    <p>Correo, agenda, informes y sesiones. Que la máquina se coma lo que te come la mañana.</p>
+    <span class="btn">Entrar →</span>
+  </a>
+  <a class="module-card" href="#m5">
+    <div class="module-num">Dinámica 05</div>
+    <h3>Presentación con Gemini <span class="tag-new">Nuevo</span></h3>
+    <p>De un paper en PDF a una presentación en Google Slides, lista para tu sesión.</p>
+    <span class="btn">Entrar →</span>
+  </a>
+  <a class="module-card" href="#m6">
+    <div class="module-num">Dinámica 06</div>
+    <h3>Vibe coding <span class="tag-new">Nuevo</span></h3>
+    <p>Pídele a la IA que te programe un sistema de calculadoras clínicas de obesidad. Sin saber programar.</p>
+    <span class="btn">Entrar →</span>
+  </a>
+  <a class="module-card" href="#m7">
+    <div class="module-num">Dinámica 07</div>
+    <h3>Imágenes médicas <span class="tag-new">Nuevo</span></h3>
+    <p>Modelos de difusión: póster científico, infografía para el paciente y un algoritmo visual.</p>
+    <span class="btn">Entrar →</span>
+  </a>
+</div>
+
+<!-- =============== M1 · DEEP RESEARCH =============== -->
+<section class="module" id="m1">
+  <span class="eyebrow">Dinámica 01</span>
+  <h2>Deep Research · <span class="accent">investigar en minutos</span></h2>
+  <div class="module-time-large">Investigación de evidencia con un agente</div>
+  <p class="lead">Lo que tardabas días en revisar, ahora lo tienes en 20 minutos con citas verificables. Dejas a un agente leyendo papers y guías mientras pasas consulta.</p>
+
+  <h3>Herramientas que vas a tocar</h3>
+  <div class="tools">
+    <a class="tool-chip primary" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT · GPT-5.5 Pro Deep Research ↗</a>
+    <a class="tool-chip" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini · Deep Research ↗</a>
+    <a class="tool-chip" href="https://copilot.microsoft.com" target="_blank" rel="noopener">Copilot · Researcher ↗</a>
+    <a class="tool-chip" href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM ↗</a>
+  </div>
+
+  <div class="grid-2">
+    <div class="mini-card"><span class="label">SÍ, úsalo cuando</span><p>Te pones al día en un subtema, preparas una sesión o ponencia, revisas la evidencia de un fármaco o indicación nueva, o vas a un congreso/comité y quieres llegar leído.</p></div>
+    <div class="mini-card"><span class="label">NO lo uses cuando</span><p>Solo necesitas una respuesta rápida que ya sabes, estás redactando un correo o charlando. Para eso el chat normal va más fluido y barato.</p></div>
+  </div>
+
+  <h3>Demo en vivo · GLP-1 vs duales GIP/GLP-1</h3>
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt demo · evidencia comparada de una clase</span>
+      <button class="copy-btn" data-copy="p-1-1">Copiar</button>
+    </div>
+    <div class="prompt" id="p-1-1">Soy endocrinólogo. Quiero un informe Deep Research que compare la
+evidencia clínica sobre agonistas del receptor de GLP-1 (semaglutida,
+liraglutida) frente a agonistas duales GIP/GLP-1 (tirzepatida) en
+diabetes tipo 2 y en obesidad.
+
+FUENTES PRIMARIAS A INCLUIR:
+- Ensayos pivotales GLP-1: SUSTAIN, PIONEER, LEADER, STEP, SELECT, FLOW.
+- Ensayos duales GIP/GLP-1: SURPASS (DM2), SURMOUNT (obesidad).
+- Guías vigentes: consenso ADA/EASD, Standards of Care ADA, SEEN/SED.
+- Metaanálisis comparativos publicados entre 2023 y 2026.
+
+ESTRUCTURA DEL INFORME (6-8 páginas equivalentes):
+1. Eficacia: reducción de HbA1c y de peso (tabla con n, efecto, IC).
+2. Desenlaces CV y renales: MACE, mortalidad, eventos renales. Qué
+   clase tiene evidencia de desenlace y cuál solo de subrogado.
+3. Seguridad/tolerabilidad: gastrointestinal, abandono, señales
+   relevantes (vesícula, páncreas, retinopatía).
+4. Subpoblaciones: ERC, insuficiencia cardíaca, ancianos, obesidad
+   sin diabetes.
+5. Posicionamiento actual según guías y dónde la evidencia no llega.
+6. Conclusión razonada: ¿base sólida para preferir el dual en
+   desenlaces duros, o eficacia superior solo en subrogados?
+
+RESTRICCIONES: citas con DOI verificables; marca la evidencia débil;
+no inventes cifras; español de España, registro clínico.</div>
+  </div>
+
+  <h3>Ejercicio · tu subespecialidad</h3>
+  <p>Cada grupo lanza un Deep Research sobre una pregunta real: nódulo tiroideo (EU-TIRADS, Bethesda), incidentaloma suprarrenal, SGLT2i en ERC/IC, osteoporosis de alto riesgo. Cinco minutos al final para el hallazgo más útil.</p>
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt ejercicio · revisión de evidencia</span>
+      <button class="copy-btn" data-copy="p-1-2">Copiar</button>
+    </div>
+    <div class="prompt" id="p-1-2">Quiero una revisión de evidencia exhaustiva y actualizada sobre
+[PREGUNTA CLÍNICA CONCRETA], a fecha de hoy.
+
+ESTRUCTURA:
+1. Estado actual y guías de referencia (ADA, EASD, SEEN, ETA, ES…)
+   con su nivel de recomendación.
+2. Evidencia clave: ensayos y metaanálisis con diseño, n, endpoint,
+   resultado.
+3. Controversias o áreas grises donde las guías difieren.
+4. Algoritmo práctico de manejo por perfil de paciente.
+5. Qué hay en desarrollo que pueda cambiar esto.
+
+RESTRICCIONES: fuentes revisadas por pares, citas verificables con
+DOI, no inventes datos. Marca opinión de experto vs evidencia de
+ensayo. Español de España.</div>
+  </div>
+
+  <div class="callout">
+    <span class="label">Recomendación</span>
+    <p>Lanza la misma pregunta en dos modelos a la vez. Si coinciden, alta confianza. Si discrepan, ahí está la zona que merece tu criterio clínico. Y abre 2-3 citas al azar para verificar que el paper existe y dice lo que el informe afirma.</p>
+  </div>
+</section>
+
+<!-- =============== M2 · ANÁLISIS =============== -->
+<section class="module" id="m2">
+  <span class="eyebrow">Dinámica 02</span>
+  <h2>Análisis de <span class="accent">información</span></h2>
+  <div class="module-time-large">NotebookLM + Excel con IA</div>
+  <p class="lead">Que la máquina se lea por ti las guías, los papers y los Excel que te paralizan. Cuatro herramientas y cuándo usar cada una — siempre con datos anonimizados.</p>
+
+  <h3>Herramientas</h3>
+  <div class="tools">
+    <a class="tool-chip primary" href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM ↗</a>
+    <a class="tool-chip" href="https://copilot.microsoft.com" target="_blank" rel="noopener">Copilot en Excel ↗</a>
+    <a class="tool-chip" href="https://claude.ai" target="_blank" rel="noopener">Claude · Análisis avanzado ↗</a>
+    <a class="tool-chip" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini en Sheets ↗</a>
+  </div>
+
+  <h3>Parte A · NotebookLM como biblioteca científica</h3>
+  <ol class="steps">
+    <li>Crea un Notebook: <em>"Obesidad — evidencia y algoritmo de manejo"</em>.</li>
+    <li>Sube el consenso ADA/EASD + Standards of Care + guías SEEN + papers ancla (STEP, SURMOUNT, SELECT) + la transcripción de una sesión.</li>
+    <li>Lanza el prompt de abajo. Compara con la cita exacta.</li>
+    <li>Genera un <em>Audio Overview</em>: un podcast de 10 min para el coche.</li>
+  </ol>
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt · preguntas tipo a NotebookLM</span>
+      <button class="copy-btn" data-copy="p-2-1">Copiar</button>
+    </div>
+    <div class="prompt" id="p-2-1">Dado todo el material que te he subido sobre obesidad y diabetes
+tipo 2:
+
+1. Dame el algoritmo de escalado terapéutico paso a paso según las
+   guías subidas, señalando dónde discrepan entre sí.
+2. ¿Qué evidencia tengo, exactamente, para indicar un GLP-1 en un
+   paciente con DM2 y ERC estadio 3b? Artículo, n, endpoint, resultado.
+3. Si un residente pregunta "por qué no empezamos por insulina" en
+   este perfil, ¿qué le respondo y con qué cita?
+4. Compárame en una tabla la reducción de HbA1c y de peso de
+   semaglutida y tirzepatida según los estudios subidos.
+5. Genera un FAQ de 10 preguntas y respuestas para una sesión de
+   residentes.
+
+Cita siempre la fuente exacta dentro de los PDFs. Si algo no se puede
+responder con el material que tienes, dilo.</div>
+  </div>
+
+  <h3>Parte B · Excel con IA</h3>
+  <table>
+    <thead><tr><th>Tarea</th><th>Mejor opción</th></tr></thead>
+    <tbody>
+      <tr><td>Resumen ejecutivo de un Excel con muchas pestañas</td><td>Claude</td></tr>
+      <tr><td>Tabla dinámica + gráficos para una slide</td><td>Copilot</td></tr>
+      <tr><td>Clasificar/enriquecer 500 filas con un criterio común</td><td>Gemini en Sheets</td></tr>
+      <tr><td>Detectar anomalías en una serie (p. ej. control glucémico)</td><td>Claude (análisis avanzado)</td></tr>
+    </tbody>
+  </table>
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt · análisis de una serie anonimizada</span>
+      <button class="copy-btn" data-copy="p-2-2">Copiar</button>
+    </div>
+    <div class="prompt" id="p-2-2">Te adjunto un Excel ANONIMIZADO con una serie de pacientes (edad,
+sexo, IMC, HbA1c basal y de seguimiento, tratamiento, eventos).
+Quiero un análisis exploratorio y me devuelvas:
+
+1. Resumen ejecutivo en 5 bullets con los hallazgos más relevantes.
+2. Cambio medio de HbA1c y de peso por grupo de tratamiento, con
+   dispersión.
+3. Pacientes con peor respuesta (umbral que tú definas y justifiques).
+4. Posibles factores asociados a la respuesta (señales, no causalidad).
+5. Tres gráficos clave embebidos.
+
+Idioma: español de España. Aclárame supuestos y límites del análisis.</div>
+  </div>
+  <div class="callout">
+    <span class="label">Aviso · Anonimiza siempre</span>
+    <p>Quita nombre, NHC, fecha de nacimiento y cualquier identificador antes de subir nada. El dato clínico anónimo se analiza; el identificable no sale del hospital. Secreto médico y RGPD primero.</p>
+  </div>
+
+  <h3>Archivos para esta dinámica</h3>
+  <p style="font-size:14px;color:#555;margin-top:-4px;">Súbelos a tu Notebook como biblioteca de evidencia. Puedes añadir tus propias guías y papers.</p>
+  <div class="download-list">
+    <a class="download-item" href="STEP1_Semaglutida_NEJM2021.pdf" download>
+      <div class="download-info">
+        <span class="label">Paper</span>
+        <div class="name">STEP 1 · Semaglutida semanal en obesidad (NEJM 2021)</div>
+        <div class="meta">PDF · 472 KB · Wilding et al.</div>
+      </div>
+      <span class="download-icon">↓ PDF</span>
+    </a>
+    <a class="download-item" href="STEP-UP_Semaglutida_72mg.pdf" download>
+      <div class="download-info">
+        <span class="label">Paper</span>
+        <div class="name">STEP UP · Semaglutida 7,2 mg en obesidad (fase 3b)</div>
+        <div class="meta">PDF · 531 KB · Wharton et al.</div>
+      </div>
+      <span class="download-icon">↓ PDF</span>
+    </a>
+  </div>
+</section>
+
+<!-- =============== M3 · RAZONADORES =============== -->
+<section class="module" id="m3">
+  <span class="eyebrow">Dinámica 03</span>
+  <h2>Razonadores · <span class="accent">decisiones y casos</span></h2>
+  <div class="module-time-large">La familia que se para a pensar antes de contestar</div>
+  <p class="lead">Para cuando la respuesta correcta no está en saber más, sino en pensar mejor: casos complejos, diferencial estructurado y comunicar la decisión a quien toque.</p>
+
+  <h3>Los tres razonadores</h3>
+  <div class="tools">
+    <a class="tool-chip" href="https://chatgpt.com" target="_blank" rel="noopener">GPT-5.5 Pro (razonamiento) ↗</a>
+    <a class="tool-chip" href="https://claude.ai" target="_blank" rel="noopener">Claude Opus 4.7 (Extended Thinking) ↗</a>
+    <a class="tool-chip" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 3.1 Ultra Deep Think ↗</a>
+  </div>
+
+  <h3>Parte A · Caso clínico (anonimizado)</h3>
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt · razonamiento de caso</span>
+      <button class="copy-btn" data-copy="p-3-1">Copiar</button>
+    </div>
+    <div class="prompt" id="p-3-1">Actúa como endocrinólogo consultor senior. Te planteo un caso real
+ANONIMIZADO para que razones conmigo el diagnóstico diferencial y el
+plan. No quiero que decidas tú: quiero un razonamiento estructurado
+que yo verifico.
+
+CASO:
+- Mujer, 54 años, IMC 34, DM2 de 9 años. HbA1c 8,6% con metformina +
+  iSGLT2. FG 38 ml/min. Insuficiencia cardíaca con FEVI preservada.
+  [resto de datos relevantes anonimizados].
+
+QUIERO:
+1. Problemas activos priorizados.
+2. Diferencial de los puntos dudosos, con qué dato lo confirma/descarta.
+3. Opciones terapéuticas razonadas según ADA/EASD y SEEN, con el
+   porqué de cada una en ESTE perfil (ERC + IC).
+4. Qué evidencia respalda cada opción (estudio + endpoint).
+5. Banderas rojas y qué NO hacer.
+
+Si la evidencia no es concluyente en algún punto, dilo. Español de España.</div>
+  </div>
+
+  <h3>Parte B · La misma decisión a tres interlocutores</h3>
+  <table>
+    <thead><tr><th>Interlocutor</th><th>Lo que le importa</th><th>Lo que NO le aporta</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Paciente</strong></td><td>Qué le pasa, qué ganamos, qué va a notar y qué tiene que hacer.</td><td>Jerga, nombres de ensayos, IC.</td></tr>
+      <tr><td><strong>Residente</strong></td><td>El porqué fisiopatológico y el razonamiento; qué guía lo sostiene.</td><td>Que se lo des hecho sin el razonamiento.</td></tr>
+      <tr><td><strong>Sesión clínica</strong></td><td>Evidencia, endpoints, magnitud, límites y aplicabilidad.</td><td>Simplificaciones que no aguantan una pregunta.</td></tr>
+    </tbody>
+  </table>
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt · misma decisión, tres registros</span>
+      <button class="copy-btn" data-copy="p-3-2">Copiar</button>
+    </div>
+    <div class="prompt" id="p-3-2">Eres endocrinólogo. Sobre la decisión "iniciar un agonista de GLP-1
+en una paciente con DM2 mal controlada y obesidad", redacta TRES
+versiones del mismo mensaje, misma evidencia, distinto registro:
+
+1. PARA LA PACIENTE — qué es, para qué sirve, qué notará, qué hace ella.
+   Lenguaje claro, sin jerga, máx. 150 palabras, tono cercano.
+2. PARA UN RESIDENTE — el razonamiento clínico: por qué esta opción y
+   no otra en este perfil, con la guía que lo sostiene. 2 preguntas de
+   examinador.
+3. PARA LA SESIÓN CLÍNICA — 2 claims con cita (estudio + endpoint),
+   2 limitaciones y aplicabilidad a nuestro paciente.
+
+No incluyas nada que no soporte la evidencia. Marca lo que sea opinión.
+Español de España.</div>
+  </div>
+  <div class="pull">Un caso trabajado con un razonador y verificado por ti tarda 5 minutos. A mano, una hora. No es que ahorres tiempo: es que llegas a la sesión con el caso pensado desde todos los ángulos.</div>
+</section>
+
+<!-- =============== M4 · PRODUCTIVIDAD =============== -->
+<section class="module" id="m4">
+  <span class="eyebrow">Dinámica 04</span>
+  <h2>Productividad del <span class="accent">día a día</span></h2>
+  <div class="module-time-large">Correo, agenda, informes y sesiones</div>
+  <p class="lead">Que la máquina se coma las tareas que te están comiendo a ti: el correo, la agenda, los informes a Primaria y las actas de sesión.</p>
+
+  <h3>Herramientas</h3>
+  <div class="tools">
+    <a class="tool-chip" href="https://copilot.microsoft.com" target="_blank" rel="noopener">Copilot 365 ↗</a>
+    <a class="tool-chip" href="https://claude.ai" target="_blank" rel="noopener">Claude ↗</a>
+    <a class="tool-chip" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT ↗</a>
+    <a class="tool-chip" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini ↗</a>
+  </div>
+
+  <h3>Dinámica · tu estilo "by example"</h3>
+  <p>Le das 2-3 ejemplos de cómo redactas tú y el modelo clava tu tono. Funciona mucho mejor que describirlo.</p>
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt · informe a Primaria con tu estilo</span>
+      <button class="copy-btn" data-copy="p-4-1">Copiar</button>
+    </div>
+    <div class="prompt" id="p-4-1">Voy a darte tres ejemplos de cómo redacto según el destinatario.
+
+EJEMPLO 1 · Informe a Primaria:
+"Estimado/a compañero/a: remito a la paciente tras valoración en
+Endocrinología. Se ajusta tratamiento de DM2 por mal control
+(HbA1c 8,6%); se inicia... Plan de seguimiento: ..."
+
+EJEMPLO 2 · Nota a un colega de otro servicio:
+"Hola [nombre], te paso el caso. Lo relevante: FG 38, IC con FEVI
+preservada. Propongo... ¿lo vemos en sesión?"
+
+EJEMPLO 3 · Hoja para el paciente:
+"Vamos a empezar un tratamiento nuevo para ayudar con el azúcar y el
+peso. Se pone una vez por semana. Es normal notar... Si aparece...,
+llámanos."
+
+Ahora, en el mismo estilo, redacta un informe a Primaria sobre una
+paciente a la que se inicia un GLP-1 por DM2 y obesidad.</div>
+  </div>
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt · acta inteligente de sesión</span>
+      <button class="copy-btn" data-copy="p-4-2">Copiar</button>
+    </div>
+    <div class="prompt" id="p-4-2">Te paso la transcripción de una sesión clínica [adjuntar]. Dame:
+1. Resumen en 5 bullets.
+2. Decisiones tomadas.
+3. Acciones con responsable y fecha.
+4. Puntos pendientes para la próxima.
+5. Un correo de follow-up a los asistentes con lo acordado.
+
+Español de España, tono profesional.</div>
+  </div>
+  <div class="callout">
+    <span class="label">Truco · librería de estilos</span>
+    <p>Guarda 3-5 ejemplos canónicos por tipo de documento (informe a Primaria, interconsulta, hoja para el paciente). Pégalos en cualquier prompt y tendrás tu tono en segundos.</p>
+  </div>
+</section>
+
+<!-- =============== M5 · PRESENTACIÓN CON GEMINI (NUEVO) =============== -->
+<section class="module" id="m5">
+  <span class="eyebrow">Dinámica 05 · Nuevo</span>
+  <h2>Presentación con Gemini <span class="accent">desde un paper</span></h2>
+  <div class="module-time-large">De un PDF científico a un deck en Google Slides</div>
+  <p class="lead">Coges un paper en PDF y, en minutos, tienes la presentación montada en Google Slides para tu sesión o tu clase. Tú revisas los datos y firmas; la máquina hace el 70% aburrido.</p>
+
+  <h3>Herramientas</h3>
+  <div class="tools">
+    <a class="tool-chip primary" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini ↗</a>
+    <a class="tool-chip" href="https://slides.google.com" target="_blank" rel="noopener">Google Slides ↗</a>
+    <a class="tool-chip" href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM (opcional) ↗</a>
+  </div>
+
+  <h3>El flujo, paso a paso</h3>
+  <ol class="steps">
+    <li>Abre <strong>Gemini</strong> y sube el paper (PDF). Pídele el guion de la charla con el Prompt 1 — estructura, mensaje por slide y notas del orador.</li>
+    <li>Revisa el guion: corrige cualquier dato o cifra. <em>Aquí firmas tú.</em></li>
+    <li>En <strong>Google Slides</strong>, abre el panel lateral de Gemini ("Ayúdame a crear / visualizar") y pásale el guion con el Prompt 2 para que monte las diapositivas con tu estilo. (Alternativa: pídele a Gemini el deck directamente si tienes Workspace.)</li>
+    <li>Ajusta diseño, mete tus figuras reales y verifica las citas. Listo para proyectar.</li>
+  </ol>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt 1 · de paper a guion de 10 slides</span>
+      <button class="copy-btn" data-copy="p-5-1">Copiar</button>
+    </div>
+    <div class="prompt" id="p-5-1">Te adjunto un paper científico en PDF. Quiero convertirlo en una
+presentación para una sesión clínica de endocrinología de 12-15 min.
+
+Genera el GUION de 10-12 diapositivas. Para cada una:
+- Título de la diapositiva.
+- Mensaje clave en 1 frase.
+- 2-3 bullets de contenido (datos, n, endpoint, resultado).
+- Notas del orador: cómo introducirla y la transición a la siguiente.
+
+Estructura sugerida: contexto y pregunta, diseño del estudio,
+población, endpoint primario, resultados clave, seguridad,
+limitaciones, aplicabilidad a mi práctica, conclusión, mensajes para
+llevar a casa.
+
+RESTRICCIONES: no inventes datos; si una cifra no está en el paper,
+márcala como "verificar". Marca qué es resultado del estudio y qué es
+interpretación. Español de España.</div>
+  </div>
+
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt 2 · montar el deck en Google Slides</span>
+      <button class="copy-btn" data-copy="p-5-2">Copiar</button>
+    </div>
+    <div class="prompt" id="p-5-2">Con este guion [pega el guion del Prompt 1], crea una presentación en
+Google Slides:
+- Una diapositiva por punto del guion, en el mismo orden.
+- Estilo limpio y sobrio: fondo claro, una idea por slide, tipografía
+  sans-serif, mucho espacio en blanco.
+- Diapositiva de portada con título, autor y fecha; diapositiva final
+  de "mensajes para llevar a casa".
+- Deja marcadores [FIGURA] donde yo insertaré mis gráficos reales.
+- Notas del orador en cada diapositiva (las del guion).
+
+No añadas datos nuevos: usa solo el contenido del guion.</div>
+  </div>
+
+  <div class="callout">
+    <span class="label">Ojo · tú verificas</span>
+    <p>La IA monta la estructura y el diseño; las cifras, las citas y las conclusiones clínicas las verificas tú antes de proyectar. Y nada de datos de pacientes identificables en el material.</p>
+  </div>
+
+  <h3>Archivos para esta dinámica</h3>
+  <p style="font-size:14px;color:#555;margin-top:-4px;">Elige uno como base de la presentación (o trae el tuyo).</p>
+  <div class="download-list">
+    <a class="download-item" href="STEP1_Semaglutida_NEJM2021.pdf" download>
+      <div class="download-info">
+        <span class="label">Paper</span>
+        <div class="name">STEP 1 · Semaglutida semanal en obesidad (NEJM 2021)</div>
+        <div class="meta">PDF · 472 KB · Wilding et al.</div>
+      </div>
+      <span class="download-icon">↓ PDF</span>
+    </a>
+    <a class="download-item" href="STEP-UP_Semaglutida_72mg.pdf" download>
+      <div class="download-info">
+        <span class="label">Paper</span>
+        <div class="name">STEP UP · Semaglutida 7,2 mg en obesidad (fase 3b)</div>
+        <div class="meta">PDF · 531 KB · Wharton et al.</div>
+      </div>
+      <span class="download-icon">↓ PDF</span>
+    </a>
+  </div>
+</section>
+
+<!-- =============== M6 · VIBE CODING (NUEVO) =============== -->
+<section class="module" id="m6">
+  <span class="eyebrow">Dinámica 06 · Nuevo</span>
+  <h2>Vibe coding · <span class="accent">tu calculadora clínica</span></h2>
+  <div class="module-time-large">Pídele a la IA que te programe una herramienta, sin saber programar</div>
+  <p class="lead">"Vibe coding" es describir en lenguaje natural lo que quieres y dejar que el modelo escriba, ejecute y arregle el programa por ti. Hoy construimos un sistema de calculadoras metabólicas y de obesidad — funcionando — en una sola sesión.</p>
+
+  <h3>Herramientas (elige una)</h3>
+  <div class="tools">
+    <a class="tool-chip primary" href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code ↗</a>
+    <a class="tool-chip" href="https://antigravity.google/" target="_blank" rel="noopener">Google Antigravity ↗</a>
+    <a class="tool-chip" href="https://openai.com/codex/" target="_blank" rel="noopener">OpenAI Codex ↗</a>
+  </div>
+  <p style="font-size:14px;color:#555;margin-top:-8px;">Sin instalar nada: también puedes hacerlo dentro de <a href="https://claude.ai" target="_blank" rel="noopener">Claude.ai</a> (Artifacts) o <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> (Canvas), y te devuelve la app lista para abrir en el navegador.</p>
+  <div class="callout">
+    <span class="label">Para empezar hoy mismo</span>
+    <p>Si nunca has tocado esto, no instales nada todavía: abre ChatGPT (Canvas) o Claude.ai (Artifacts), pide un HTML completo, guárdalo como archivo <code>.html</code> y ábrelo con doble clic. Ya tienes tu primera app. Cuando se te quede corto, das el salto a Claude Code, Codex o Antigravity (programación agéntica en tu ordenador).</p>
+  </div>
+
+  <h3>Demo · sistema de calculadoras de obesidad</h3>
+  <p>Le pasas el prompt de abajo y te devuelve una pequeña web autónoma con varias calculadoras. Iteras 2-3 veces pidiendo cambios y la tienes lista.</p>
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt · construir la app de calculadoras</span>
+      <button class="copy-btn" data-copy="p-6-1">Copiar</button>
+    </div>
+    <div class="prompt" id="p-6-1">Quiero que construyas una aplicación web en un solo archivo HTML
+(HTML + CSS + JavaScript, sin dependencias externas) llamada
+"Calculadoras metabólicas · Endocrinología". Tiene que funcionar
+abriendo el archivo en el navegador y verse bien en móvil y en
+ordenador.
+
+INCLUYE ESTAS CALCULADORAS, cada una en su tarjeta, con sus campos de
+entrada y el resultado interpretado:
+1. IMC + clasificación OMS (bajo peso, normopeso, sobrepeso, obesidad
+   grados I-III) a partir de peso y talla.
+2. Peso objetivo y % de pérdida de peso, con hitos de 5%, 10% y 15%
+   sobre el peso actual.
+3. Gasto energético: metabolismo basal con Mifflin-St Jeor y gasto
+   total según factor de actividad.
+4. Perímetro de cintura e índice cintura-talla, con umbrales de riesgo.
+5. FINDRISC: riesgo de diabetes tipo 2 a 10 años (cuestionario y
+   puntuación con su interpretación por tramos).
+6. Estimación de glucemia media (eAG) a partir de la HbA1c.
+
+REQUISITOS:
+- Interfaz en español de España, limpia y sobria, con una cabecera y
+  las tarjetas en una rejilla responsive.
+- Cada resultado con una breve interpretación y el rango de referencia.
+- Botón de "imprimir / guardar PDF".
+- NO guardes ni envíes ningún dato: todo el cálculo es local en el
+  navegador. No uses almacenamiento del navegador.
+- Incluye un aviso visible: "Herramienta educativa de apoyo, no es un
+  producto sanitario ni sustituye el juicio clínico. Verifica las
+  fórmulas antes de usarlas."
+
+Muéstrame las fórmulas que usas para cada cálculo y de dónde salen,
+para que yo las verifique. Español de España.</div>
+  </div>
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt · iterar (añadir / ajustar)</span>
+      <button class="copy-btn" data-copy="p-6-2">Copiar</button>
+    </div>
+    <div class="prompt" id="p-6-2">Mejora la app:
+- Añade una calculadora de dosis/escalado ORIENTATIVO de un GLP-1
+  (solo como recordatorio de pauta, con aviso de que se consulta ficha
+  técnica).
+- Añade modo oscuro y un selector de unidades (kg/lb, cm/in).
+- Valida las entradas y muestra errores claros si el dato no es válido.
+- Dame el archivo final completo y dime exactamente qué has cambiado.</div>
+  </div>
+  <h3>Otros casos de uso inmediatos</h3>
+  <div class="grid-2">
+    <div class="mini-card"><span class="label">Estratificador de complejidad</span><p>Cuestionario corto que clasifica al paciente con DM2 u obesidad por complejidad o riesgo y sugiere frecuencia de visita y derivaciones.</p></div>
+    <div class="mini-card"><span class="label">Calculadora de ajuste renal</span><p>Coges el FG y los fármacos del paciente y devuelve ajustes de dosis y avisos (p. ej. metformina según FG), citando la fuente.</p></div>
+  </div>
+  <div class="grid-2">
+    <div class="mini-card"><span class="label">Asistente de cribado</span><p>Paso a paso que evalúa qué cribados tiene pendientes (retinopatía, nefropatía, pie, lípidos, ECG) según el perfil.</p></div>
+    <div class="mini-card"><span class="label">Generador de informes</span><p>Pegas los datos de la consulta y devuelve el informe en tu estilo, listo para Primaria o para el paciente.</p></div>
+  </div>
+  <div class="grid-2">
+    <div class="mini-card"><span class="label">Dashboard de cohorte</span><p>Subes el listado anonimizado de tu consulta y ves tendencias de HbA1c, peso y tiempo en rango, con alertas.</p></div>
+    <div class="mini-card"><span class="label">Checklist de visita anual</span><p>Hoja inteligente que recuerda los controles pendientes del paciente con diabetes según su perfil.</p></div>
+  </div>
+
+  <h3>Cómo iterar y errores típicos</h3>
+  <p>La primera versión nunca está bien, y es normal: le dices "más espacio entre elementos", "añade un campo de fecha", "marca en rojo los valores críticos" y te reescribe el archivo entero. Los tropiezos habituales:</p>
+  <ul>
+    <li>Querer construir el sistema entero del hospital. Empieza pequeño: la calculadora primero, el dashboard después.</li>
+    <li>No probar lo que te devuelve. Ábrelo y úsalo con casos reales anonimizados.</li>
+    <li>Subir datos reales de pacientes a una herramienta pública. Que la app sea local (HTML offline) o con garantías de privacidad.</li>
+    <li>Pensar que es magia. Es código: tiene bugs, pero corregirlo cuesta una conversación, no una factura.</li>
+  </ul>
+
+  <div class="callout">
+    <span class="label">Aviso · qué es y qué no es</span>
+    <p>Lo que sale es una <strong>herramienta educativa/utilitaria</strong>, no un producto sanitario con marcado CE ni un dispositivo médico. Verifica cada fórmula contra tus guías antes de usarla con un paciente y no introduzcas datos identificables. Sirve para enseñar el potencial del <em>vibe coding</em> y para uso interno, no para decisión clínica certificada.</p>
+  </div>
+</section>
+
+<!-- =============== M7 · IMÁGENES (NUEVO) =============== -->
+<section class="module" id="m7">
+  <span class="eyebrow">Dinámica 07 · Nuevo</span>
+  <h2>Imágenes médicas con <span class="accent">modelos de difusión</span></h2>
+  <div class="module-time-large">Nano Banana 2 + GPT Image Generation 2.0 · tres imágenes</div>
+  <p class="lead">Tres usos reales para la consulta, la docencia y el congreso. El prompt importa: cuanto más anatómico y específico, mejor el resultado. Itera 3-5 veces hasta que quede.</p>
+
+  <h3>Herramientas</h3>
+  <div class="tools">
+    <a class="tool-chip primary" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini · Nano Banana 2 (🍌 Crear imágenes) ↗</a>
+    <a class="tool-chip" href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio ↗</a>
+    <a class="tool-chip" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT · GPT Image Generation 2.0 ↗</a>
+  </div>
+
+  <h3>Imagen 1 · Póster científico desde un paper</h3>
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt · póster científico (A0)</span>
+      <button class="copy-btn" data-copy="p-7-1">Copiar</button>
+    </div>
+    <div class="prompt" id="p-7-1">Voy a presentar el siguiente trabajo como póster en un congreso de
+endocrinología (SEEN / EASD). Te adjunto el PDF completo. Genera el
+póster en formato A0 vertical (841 x 1189 mm), estructura científica:
+- Cabecera: título, autores, afiliaciones.
+- Introducción: 4-6 líneas.
+- Métodos: diagrama de flujo del diseño del estudio.
+- Resultados: 3 figuras (tabla basal, gráfico del endpoint primario,
+  curva de evolución).
+- Conclusiones: 3 bullets.
+- Referencias: 5 clave.
+- Esquina inferior: QR placeholder para el trabajo completo.
+
+ESTILO: paleta sobria, tipografía sans-serif limpia, 3 columnas,
+espacio en blanco generoso. Alta resolución, listo para imprenta.
+Usa solo datos que estén en el PDF; deja [VERIFICAR] donde falte una cifra.</div>
+  </div>
+
+  <h3>Imagen 2 · Infografía de un tratamiento de DM2 para el paciente</h3>
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt · infografía para el paciente</span>
+      <button class="copy-btn" data-copy="p-7-2">Copiar</button>
+    </div>
+    <div class="prompt" id="p-7-2">Crea una infografía clara y amable para un PACIENTE con diabetes
+tipo 2 al que se le inicia un agonista de GLP-1, en una sola página
+vertical (A4). Lenguaje sencillo, en español, sin jerga.
+
+CONTENIDO:
+- Título: "Tu nuevo tratamiento para la diabetes tipo 2".
+- Qué es y para qué sirve, en una frase.
+- Cómo actúa, con un esquema simple: ayuda al páncreas con el azúcar,
+  reduce el apetito y enlentece el vaciado del estómago.
+- Cómo se pone (inyección subcutánea, una vez por semana) con un
+  pictograma de las zonas (abdomen, muslo, brazo).
+- Qué puede notar al principio (náuseas leves que suelen mejorar) y
+  consejos sencillos.
+- Cuándo llamar a la consulta (señales de alarma).
+
+ESTILO: ilustración plana y amable, iconos grandes, paleta suave,
+mucho espacio en blanco, tipografía legible. Etiquetas en español.
+Tono tranquilizador, no alarmista.</div>
+  </div>
+
+  <h3>Imagen 3 · Algoritmo visual de decisión en DM2 <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--red);letter-spacing:.1em;">· MI PROPUESTA</span></h3>
+  <p>Una idea que a los médicos les resulta muy útil: convertir el algoritmo de las guías en un <strong>póster-esquema de una página</strong> para la pared de la consulta o para una sesión de residentes. Una imagen que se entiende de un vistazo.</p>
+  <div class="prompt-block">
+    <div class="prompt-header">
+      <span class="label">Prompt · algoritmo terapéutico visual</span>
+      <button class="copy-btn" data-copy="p-7-3">Copiar</button>
+    </div>
+    <div class="prompt" id="p-7-3">Crea un esquema visual de UNA página (A3 horizontal) con el algoritmo
+de decisión terapéutica de la diabetes tipo 2 según el consenso
+ADA/EASD, pensado para colgar en la consulta y para docencia de
+residentes.
+
+ESTRUCTURA (árbol de decisión, de arriba abajo):
+- Punto de partida: diagnóstico de DM2 + estilo de vida + metformina.
+- Bifurcación por perfil dominante: (a) enfermedad cardiovascular
+  establecida/alto riesgo, (b) insuficiencia cardíaca, (c) enfermedad
+  renal crónica, (d) objetivo principal pérdida de peso, (e) coste/
+  acceso como prioridad.
+- Para cada rama, la familia recomendada (GLP-1 RA, SGLT2i, etc.) con
+  un icono y una frase de por qué.
+- Banda inferior con "objetivos de control" e "individualiza el objetivo".
+
+ESTILO: infografía limpia tipo guía clínica, cajas y flechas claras,
+iconografía minimalista, paleta sobria (2-3 colores), tipografía
+sans-serif, jerarquía visual evidente. Etiquetas en español.
+Incluye una nota: "Esquema didáctico, consulta la guía vigente".</div>
+  </div>
+
+  <div class="callout">
+    <span class="label">Aviso · dónde NO usar imagen generativa</span>
+    <p>Nunca como material diagnóstico, en la historia clínica, en un informe o como prueba. No sustituyen una imagen real del paciente y no son "precisas" en sentido diagnóstico. Para docencia, sesiones, pósters, divulgación y formación del paciente: perfecto. Para algo médico-legal: no.</p>
+  </div>
+
+  <h3>Archivos para esta dinámica</h3>
+  <p style="font-size:14px;color:#555;margin-top:-4px;">Usa uno de estos papers para construir el póster científico (Caso 1).</p>
+  <div class="download-list">
+    <a class="download-item" href="STEP1_Semaglutida_NEJM2021.pdf" download>
+      <div class="download-info">
+        <span class="label">Paper</span>
+        <div class="name">STEP 1 · Semaglutida semanal en obesidad (NEJM 2021)</div>
+        <div class="meta">PDF · 472 KB · Wilding et al.</div>
+      </div>
+      <span class="download-icon">↓ PDF</span>
+    </a>
+    <a class="download-item" href="STEP-UP_Semaglutida_72mg.pdf" download>
+      <div class="download-info">
+        <span class="label">Paper</span>
+        <div class="name">STEP UP · Semaglutida 7,2 mg en obesidad (fase 3b)</div>
+        <div class="meta">PDF · 531 KB · Wharton et al.</div>
+      </div>
+      <span class="download-icon">↓ PDF</span>
+    </a>
+  </div>
+</section>
+
+<!-- =============== DESCARGAS =============== -->
+<section class="downloads" id="descargas">
+  <div class="downloads-inner">
+    <h2>Material y <span class="accent">descargas</span></h2>
+    <p>La guía oficial con todo lo visto hoy (prompts, glosario y FAQ incluidos). Para las dinámicas, trae tú el material: un paper en PDF, una guía clínica y, si quieres, una serie de pacientes <strong>anonimizada</strong> en Excel.</p>
+
+    <div class="download-list">
+      <a class="download-item" href="Playbook_IA_NovoNordisk_Endocrinologia_2026.pdf" download>
+        <div class="download-info">
+          <span class="label">★ Guía oficial</span>
+          <div class="name">Guía de IA Generativa en la práctica clínica · Endocrinología</div>
+          <div class="meta">PDF · 30 páginas · prompts + glosario + FAQ</div>
+        </div>
+        <span class="download-icon">↓ PDF</span>
+      </a>
+      <a class="download-item" href="STEP1_Semaglutida_NEJM2021.pdf" download>
+        <div class="download-info">
+          <span class="label">Paper · obesidad</span>
+          <div class="name">STEP 1 · Semaglutida semanal en obesidad</div>
+          <div class="meta">PDF · 472 KB · Wilding et al., NEJM 2021</div>
+        </div>
+        <span class="download-icon">↓ PDF</span>
+      </a>
+      <a class="download-item" href="STEP-UP_Semaglutida_72mg.pdf" download>
+        <div class="download-info">
+          <span class="label">Paper · obesidad</span>
+          <div class="name">STEP UP · Semaglutida 7,2 mg (fase 3b)</div>
+          <div class="meta">PDF · 531 KB · Wharton et al.</div>
+        </div>
+        <span class="download-icon">↓ PDF</span>
+      </a>
+      <a class="download-item" href="#m1">
+        <div class="download-info">
+          <span class="label">Atajo</span>
+          <div class="name">Todos los prompts del taller</div>
+          <div class="meta">En esta web · botón "Copiar" en cada bloque</div>
+        </div>
+        <span class="download-icon">↑ Arriba</span>
+      </a>
+    </div>
+
+    <div class="pull">Lo que antes era el trabajo de una semana — leer, revisar la evidencia, decidir, comunicar — es ahora el trabajo de una tarde si sabes orquestar las piezas que vas a ver hoy. Tú verificas y firmas.</div>
+  </div>
+</section>
+
+<footer>
+  Taller IA · Novo Nordisk · Endocrinología 2026 · Néstor Guerra · <a href="mailto:nestor@ncompany.es">nestor@ncompany.es</a> · NCompany
+</footer>
+
+<button class="scroll-top" id="scrollTopBtn" aria-label="Volver arriba">↑</button>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const targetId = btn.getAttribute('data-copy');
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      try {
+        await navigator.clipboard.writeText(target.innerText);
+        const original = btn.innerText;
+        btn.innerText = 'Copiado ✓';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerText = original; btn.classList.remove('copied'); }, 1800);
+      } catch (e) { btn.innerText = 'Error'; }
+    });
+  });
+  const scrollBtn = document.getElementById('scrollTopBtn');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) scrollBtn.classList.add('visible');
+    else scrollBtn.classList.remove('visible');
+  });
+  scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
